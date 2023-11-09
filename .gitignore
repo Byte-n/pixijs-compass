@@ -1,0 +1,8 @@
+/**/.idea/
+/**/*.iml
+/**/debug.log
+/**/*.js.map
+node_modules/
+
+# Project exclude paths
+/dist/
