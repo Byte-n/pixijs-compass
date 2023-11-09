@@ -11,6 +11,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/webpack-env": "^1.18.4",
     "clean-css": "^5.1.5",
     "copy-webpack-plugin": "^9.0.1",
     "cross-env": "^7.0.3",

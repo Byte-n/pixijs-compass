@@ -11,6 +11,7 @@ const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 const path = require('path');
+const webpack = require('webpack');
 // 是否是 开发 模式
 const devMode = process.env.NODE_ENV !== "production";
 
@@ -34,8 +35,8 @@ const config = {
       directory: distDir,
       serveIndex: true,
     },
-    hot: true, // true | false | 'only' // 热模块替换特性 //启用热模块替换功能，在构建失败时不刷新页面作为回退，使用 hot: 'only'
-    liveReload: false,  // 页面刷新 与hot 两个只能启用一个
+    hot: false, // true | false | 'only' // 热模块替换特性 //启用热模块替换功能，在构建失败时不刷新页面作为回退，使用 hot: 'only'
+    liveReload: true,  // 页面刷新 与hot 两个只能启用一个
     port: 8081,
     client: {
       overlay: {

@@ -1,4 +1,5 @@
 import { Application, Graphics, TextStyle, Text, Container, Circle } from 'pixi.js';
+import Easing from './script/Easing';
 
 const app = new Application({
     background: '#1099bb',
@@ -7,7 +8,7 @@ const app = new Application({
     resolution: window.devicePixelRatio,
 });
 
-document.body.appendChild(app.view as unknown as Node);
+document.body.appendChild(app.view  as unknown as Node)
 
 let container = new Container();
 
@@ -61,7 +62,7 @@ function createSX ({ x, y, R, r, startAngle: sa, endAngle: ea, color, index }: a
     const endAngle = (ea % 360) * (Math.PI / 180);
     var circle = new Graphics();
 
-// // 设置描边的属性
+    // 设置描边的属性
     const lineWidth = 1; // 描边线的宽度
     const lineColor = 0x0000FF; // 描边线的颜色
     const lineAlpha = 1; // 描边线的透明度
@@ -88,26 +89,25 @@ function createSX ({ x, y, R, r, startAngle: sa, endAngle: ea, color, index }: a
         .arc(0, 0, r, endAngle, startAngle, true)
         .moveTo(0, 0);
 
-    // circle.x = x;
-    // circle.y = y;
-
     circle.endFill();
     circle.scale.y = circle.scale.x = 0;
-    let ani = false;
-    setTimeout(() => ani = true, 50 * index);
-    app.ticker.add((delta) => {
-        if (!ani) {
-            return;
-        }
-        circle.scale.x += 0.01 * delta;
-        circle.scale.y = circle.scale.x;
+
+    const ctx = { detail: 1 };
+    function func (this: any, detail: number) {
+        this.detail += detail;
+        const p = this.detail/100;
+        const val = Easing.easeInOutBounce(p);
+        circle.scale.y = circle.scale.x = val;
         if (circle.scale.x >= 1) {
             circle.scale.y = circle.scale.x = 1;
         }
-        // circle.x += 0.2 * delta;
-        // circle.y += 0.2 * delta;
+        if (p >= 1) {
+            app.ticker.remove(func, ctx)
+        }
+    }
 
-    });
+    setTimeout(() => app.ticker.add(func, ctx), 50 * index);
+
     return circle;
 }
 
@@ -147,3 +147,4 @@ const style = new TextStyle({
 const text = new Text('Text', style);
 // text.x = text.y = 100;
 container.addChild(text);
+ 
