@@ -33,8 +33,8 @@ const labels = createLabels({
 });
 const labels2 = createLabels({
     labels: data.labelsList.slice(14, 32),
-    r: base + (sep),
-    R: base + (sep * 2),
+    r: base + (sep * 1.1),
+    R: base + (sep * 2.1),
     sep: 11,
     baseIndex: 14,
     onFinished: () => time.animation(),
@@ -43,7 +43,7 @@ const labels2 = createLabels({
 const labels3 = createLabels({
     labels: data.labelsList.slice(32),
     r: base + (sep * 2),
-    R: config.r - (sep / 4),
+    R: config.r,
     sep: 9,
     baseIndex: 29,
     onLabelClick,
