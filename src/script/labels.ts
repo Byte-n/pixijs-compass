@@ -13,7 +13,7 @@ export interface CreateLabelsOps {
     labels?: Label[],
     sep?: number,
     baseIndex?: number,
-    onLabelClick?: (label:  Label, event: FederatedPointerEvent) => void,
+    onLabelClick?: (label: Label, event: FederatedPointerEvent) => void,
 }
 
 let hslaColor = new ColorTools.HSLAColor();
@@ -82,6 +82,9 @@ export interface CreateLabelOps {
 
 const curList = [];
 
+let textStyle = defaultFontStyle.clone();
+textStyle.fontSize = 13 * config.pixelRatio;
+
 function createLabel ({ R, r, startAngle: sa, endAngle: ea, color, index, text, onClick }: CreateLabelOps) {
     // 如果这里对 sa\ea 取余 360 的话，下面的 outBezierC 需要处理
     const startAngle = (sa) * (Math.PI / 180);
@@ -93,16 +96,14 @@ function createLabel ({ R, r, startAngle: sa, endAngle: ea, color, index, text, 
     const textAngle = (startAngle + endAngle) / 2;
     const textX = cos(textAngle, (R + r) / 2);
     const textY = sin(textAngle, (R + r) / 2);
-    let textStyle = defaultFontStyle.clone();
-    textStyle.fontSize = 14;
     const textE = new Text(text, textStyle);
     textE.pivot.x = (textE.width / 2);
     textE.pivot.y = (textE.height / 2);
     textE.x = textX;
     textE.y = textY;
 
-    if (R - r - textE.width > ((R - r) / 10)) {
-        let c = R - r - textE.width - ((R - r) / 10);
+    if (R - r - textE.width > ((R - r) / 20)) {
+        let c = R - r - textE.width - ((R - r) / 20);
         c /= 2;
         r += c;
         R -= c;
@@ -162,8 +163,8 @@ function createLabel ({ R, r, startAngle: sa, endAngle: ea, color, index, text, 
     cti.addChild(circle);
     cti.addChild(textE);
 
-    circle.interactive = true;//响应交互
-    circle.cursor = 'pointer';//鼠标变手型
+    circle.interactive = true;
+    circle.cursor = 'pointer';
     circle.on('pointerdown', (event: FederatedPointerEvent) => {
         typeof onClick === 'function' && onClick(event, startAngle + (endAngle - startAngle) / 2, index);
         curList.forEach(() => {

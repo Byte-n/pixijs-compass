@@ -1,4 +1,5 @@
 import { ITextStyle, TextStyle } from 'pixi.js';
+import config from './config';
 
 export function createFontStyle (opt: Partial<ITextStyle> = {}) {
     return new TextStyle({
@@ -12,7 +13,7 @@ export function createFontStyle (opt: Partial<ITextStyle> = {}) {
             1,
             0.7,
         ],
-        fontSize: 18,
+        fontSize: 18 * config.pixelRatio,
         letterSpacing: 1,
         miterLimit: 0,
         // strokeThickness: 1,

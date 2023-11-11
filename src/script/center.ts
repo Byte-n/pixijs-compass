@@ -5,13 +5,13 @@ import { defaultFontStyle } from './fontStyle';
 import config from './config';
 
 export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}) {
-    const centerR = config.r / 10;
+    const centerR = config.r / 7;
     const minR = centerR * 0.05;
     const centerContainer = new Container();
     const mainCenter = new Graphics()
-        // .lineStyle(1, '#fff', 0.9)
-        // .beginFill('#fff', 0.5)
-        // .arc(0, 0, centerR, 0, Math.PI * 2);
+        .lineStyle(2, '#fff', 0.9)
+        .beginFill('#00c0a9', 0.5)
+        .arc(0, 0, centerR, 0, Math.PI * 2);
 
     // 背景
     const background = new Graphics()
@@ -165,12 +165,17 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
             },
             onFinished: () => {
                 let textStyle = defaultFontStyle.clone();
-                textStyle.fontSize = 16;
-                const text = new Text('点击选择', textStyle);
+                textStyle.fontSize = 14 * config.pixelRatio;
+                textStyle.align = 'center';
+                const text = new Text('咖啡研习社', textStyle);
                 text.x = (text.width / 2) * -1;
-                text.y = (text.height / 2) * -1;
+                text.y = (text.height) * -1.3;
+                const textStyle1 = textStyle.clone();
+                textStyle1.fontSize = 20 * config.pixelRatio;
+                const text2 = new Text('宝师傅', textStyle1);
+                text2.x = (text2.width / 2) * -1;
                 centerContainer.rotation = 0;
-                centerContainer.addChild(text);
+                centerContainer.addChild(text, text2);
                 typeof onFinished === 'function' && onFinished();
             },
         }),
