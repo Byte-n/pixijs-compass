@@ -7,11 +7,15 @@ const infoStyle = defaultFontStyle.clone();
 infoStyle.wordWrap = true;
 infoStyle.wordWrapWidth = config.r;
 infoStyle.breakWords = true;
+
 infoStyle.lineHeight = 30 * config.pixelRatio;
 infoStyle.fontSize = 18 * config.pixelRatio;
 
 const titleStyle = defaultFontStyle.clone();
 titleStyle.fontSize = 24 * config.pixelRatio;
+titleStyle.wordWrap = true;
+titleStyle.wordWrapWidth = config.r;
+titleStyle.breakWords = true;
 
 export function createInfo (title: string, info: string) {
     const container = new Container();
