@@ -17,6 +17,9 @@ titleStyle.wordWrap = true;
 titleStyle.wordWrapWidth = config.r;
 titleStyle.breakWords = true;
 
+export const closeTextStyle = defaultFontStyle.clone();
+closeTextStyle.fontSize = 30 * config.pixelRatio;
+
 export function createInfo (title: string, info: string) {
     const container = new Container();
     const titleE = new Text(title, titleStyle);
@@ -49,9 +52,7 @@ export function createInfo (title: string, info: string) {
     drawBack();
     graphics.x = graphics.y = 0;
 
-    const textStyle = defaultFontStyle.clone();
-    textStyle.fontSize = 30 * config.pixelRatio;
-    const text = new Text('x', textStyle);
+    const text = new Text('X', closeTextStyle);
     text.x = graphics.width + (10 * config.pixelRatio);
     text.interactive = true;//响应交互
     text.cursor = 'pointer';//鼠标变手型

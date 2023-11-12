@@ -1,3 +1,4 @@
+import { resourcesLoader } from './script/resources';
 import './css/index.less';
 import { Container } from 'pixi.js';
 import app from './script/app';
@@ -7,6 +8,7 @@ import { createCenter } from './script/center';
 import { createLabels } from './script/labels';
 import data, { Label } from './script/data';
 import { createInfo } from './script/info';
+import { createWXQR } from './script/qrCode';
 
 let container = new Container();
 const center = createCenter({
@@ -52,7 +54,6 @@ const time = createTime({
         labels.container.rotation -= detail;
         labels2.container.rotation -= detail;
         labels3.container.rotation -= detail;
-        console.log('detail:', labels.container.rotation, detail);
     },
 });
 container.addChild(
@@ -63,7 +64,8 @@ container.addChild(
     center.container,
 );
 
-center.animation();
+resourcesLoader
+    .then(center.animation)
 
 // container.scale.set(
 //     Math.min(
@@ -77,7 +79,7 @@ container.y = app.screen.height / 2;
 
 const info = createInfo('点击某个标签', '点击标签查看信息\n可按住日期区域，以拖动转盘');
 
-app.stage.addChild(info.container, container);
+app.stage.addChild(info.container, container, createWXQR().container);
 
 
 

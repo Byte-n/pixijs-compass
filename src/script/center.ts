@@ -1,18 +1,16 @@
-import { Container, Graphics, PI_2, Text } from 'pixi.js';
-import { createAnimation } from './createAnimation';
+import { Container, Graphics, PI_2, Sprite, Texture } from 'pixi.js';
+import { createAnimation, createTweenAnimationSequence } from './createAnimation';
 import Easing from './Easing';
-import { defaultFontStyle } from './fontStyle';
 import config from './config';
+import { logoPath } from './resources';
 
 export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}) {
     const centerR = config.r / 7;
     const minR = centerR * 0.05;
     const centerContainer = new Container();
-    const mainCenter = new Graphics()
-        .lineStyle(2, '#fff', 0.9)
-        .beginFill('#00c0a9', 0.5)
-        .arc(0, 0, centerR, 0, PI_2);
-
+    const mainCenter = Sprite.from(Texture.from(logoPath));
+    mainCenter.anchor.set(0.5);
+    mainCenter.width = mainCenter.height = centerR * 2;
     // 背景
     const background = new Graphics()
         .beginFill('#fff', 0.2)
@@ -58,7 +56,7 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
     // return centerContainer;
     background.scale.set(0);
     mainCenter.alpha = 0;
-    mainCenter.scale.set(0);
+    mainCenter.width = mainCenter.height = 0;
     arr.forEach(value => value.scale.set(0));
 
     return {
@@ -110,7 +108,7 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
                     }
                         break;
                     case 1: {
-                        this.p += (detail * 8);
+                        this.p += (detail * 4);
                         const pV = Math.min(1, Easing.easeInQuad(this.p / 100));
 
                         this.firstEl.scale.x = this.firstEl.scale.y
@@ -131,7 +129,7 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
                         this.anis.forEach(val => {
                             val.el.alpha = val.el.scale.x = val.el.scale.y = 1 - pV;
                         });
-                        if (onFinished) {
+                        if (onFinished && pV > 0.8) {
                             onFinished();
                             onFinished = null;
                         }
@@ -140,8 +138,8 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
                             centerContainer.removeChild(this.firstEl, this.lastEl);
                             this.anis = [];
                         }
-                        mainCenter.alpha = mainCenter.scale.x = mainCenter.scale.y = pV;
-
+                        mainCenter.alpha = pV;
+                        mainCenter.width = mainCenter.height = pV * (centerR * 2);
                         background.scale.set(pV);
                         if (pV >= 1) {
                             this.status = 2;
@@ -164,19 +162,13 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
                 p: 0,
             },
             onFinished: () => {
-                let textStyle = defaultFontStyle.clone();
-                textStyle.fontSize = 14 * config.pixelRatio;
-                textStyle.align = 'center';
-                const text = new Text('咖啡研习社', textStyle);
-                text.x = (text.width / 2) * -1;
-                text.y = (text.height) * -1.3;
-                const textStyle1 = textStyle.clone();
-                textStyle1.fontSize = 20 * config.pixelRatio;
-                const text2 = new Text('宝师傅', textStyle1);
-                text2.x = (text2.width / 2) * -1;
-                centerContainer.rotation = 0;
-                centerContainer.addChild(text, text2);
-                typeof onFinished === 'function' && onFinished();
+                createTweenAnimationSequence({
+                    form: centerContainer.rotation,
+                    to: PI_2,
+                    animation (detail: number) {
+                        centerContainer.rotation = detail;
+                    },
+                })
             },
         }),
     };
