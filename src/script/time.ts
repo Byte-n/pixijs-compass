@@ -1,4 +1,4 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Container, Graphics, PI_2, Text } from 'pixi.js';
 import { defaultFontStyle } from './fontStyle';
 import config from './config';
 import { createAnimation, createTweenAnimationSequence } from './createAnimation';
@@ -42,7 +42,7 @@ export function createTime ({ onDrag }: CreateTimeOps = {}) {
         new Graphics()
             .lineStyle(config.pixelRatio, 'rgba(255,255,255,0.44)')
             .beginFill('rgba(255,255,255,0.0001)')
-            .arc(0, 0, r + lineWidth, 0, Math.PI * 2)
+            .arc(0, 0, r + lineWidth, 0, PI_2)
             .endHole()
     const innerLine = create(Array(240)
         .fill(' -| '), r - (20 * config.pixelRatio), 'scrollController');
@@ -51,7 +51,7 @@ export function createTime ({ onDrag }: CreateTimeOps = {}) {
     const a= new Graphics()
         .lineStyle(config.pixelRatio, 'rgba(255,255,255,0.44)')
         .beginFill('rgba(255,255,255,0.0001)')
-        .arc(0, 0, r - (20 * config.pixelRatio), 0, Math.PI * 2)
+        .arc(0, 0, r - (20 * config.pixelRatio), 0, PI_2)
         .endHole();
     a.interactive = true;
     innerLine.container.addChild(a)
@@ -125,7 +125,7 @@ textStyle.fontSize = 10 * config.pixelRatio;
 function create (data: Array<string | number>, r: number, key: string) {
     const container = new Container();
     const count = data.length;
-    const sep = (Math.PI * 2) / count;
+    const sep = PI_2 / count;
     for (let i = 0; i < count; i++) {
         const c = new Container();
         const text = new Text(data[i], textStyle);

@@ -1,4 +1,4 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Container, Graphics, PI_2, Text } from 'pixi.js';
 import { createAnimation } from './createAnimation';
 import Easing from './Easing';
 import { defaultFontStyle } from './fontStyle';
@@ -11,31 +11,31 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
     const mainCenter = new Graphics()
         .lineStyle(2, '#fff', 0.9)
         .beginFill('#00c0a9', 0.5)
-        .arc(0, 0, centerR, 0, Math.PI * 2);
+        .arc(0, 0, centerR, 0, PI_2);
 
     // 背景
     const background = new Graphics()
         .beginFill('#fff', 0.2)
-        .arc(0, 0, config.r, 0, Math.PI * 2);
+        .arc(0, 0, config.r, 0, PI_2);
     centerContainer.addChild(background);
 
     // 多个圈
     const arr = [
         new Graphics()
             .beginFill('#fff', 0.09)
-            .arc(0, 0, centerR * 1.6, 0, Math.PI * 2),
+            .arc(0, 0, centerR * 1.6, 0, PI_2),
         new Graphics()
             .beginFill('#fff', 0.2)
-            .arc(0, 0, centerR, 0, Math.PI * 2),
+            .arc(0, 0, centerR, 0, PI_2),
         new Graphics()
             .beginFill('#fff', 0.3)
-            .arc(0, 0, centerR * 0.6, 0, Math.PI * 2),
+            .arc(0, 0, centerR * 0.6, 0, PI_2),
         new Graphics()
             .beginFill('#fff', 0.5)
-            .arc(0, 0, centerR * 0.2, 0, Math.PI * 2),
+            .arc(0, 0, centerR * 0.2, 0, PI_2),
         new Graphics()
             .beginFill('#fff', 1)
-            .arc(0, 0, minR, 0, Math.PI * 2),
+            .arc(0, 0, minR, 0, PI_2),
     ];
     centerContainer.addChild(...arr);
 
@@ -43,7 +43,7 @@ export function createCenter ({ onFinished }: { onFinished?: VoidFunction } = {}
     const dots = [
         new Graphics()
             .beginFill('#fff', 0.8)
-            .arc(0, 0, minR, 0, Math.PI * 2),
+            .arc(0, 0, minR, 0, PI_2),
     ];
     for (let i = 0; i < 3; i++) {
         dots.push(dots[0].clone());
