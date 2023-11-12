@@ -8,11 +8,11 @@ infoStyle.wordWrap = true;
 infoStyle.wordWrapWidth = config.r;
 infoStyle.breakWords = true;
 
-infoStyle.lineHeight = 30 * config.pixelRatio;
-infoStyle.fontSize = 18 * config.pixelRatio;
+infoStyle.lineHeight = 20 * config.pixelRatio;
+infoStyle.fontSize = 14 * config.pixelRatio;
 
 const titleStyle = defaultFontStyle.clone();
-titleStyle.fontSize = 24 * config.pixelRatio;
+titleStyle.fontSize = 18 * config.pixelRatio;
 titleStyle.wordWrap = true;
 titleStyle.wordWrapWidth = config.r;
 titleStyle.breakWords = true;
