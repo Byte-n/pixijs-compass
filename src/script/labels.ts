@@ -1,4 +1,4 @@
-import { Container, FederatedPointerEvent, Graphics, Text } from 'pixi.js';
+import { Container, FederatedPointerEvent, Graphics, PI_2, Text } from 'pixi.js';
 import { defaultFontStyle } from './fontStyle';
 import { Label } from './data';
 import ColorTools from './ColorTools';
@@ -39,20 +39,41 @@ export function createLabels (opt: CreateLabelsOps = {}) {
             r: r + ss, R: R + ss,
             startAngle, endAngle, color: hslaColor.increasingColor(2),
             index: baseIndex + i, text: labels[i].label,
-            onClick (event, angle, index) {
-                typeof onLabelClick === 'function'  && onLabelClick(labels[i], event);
+            onClick (event, angle, index, aa) {
+                typeof onLabelClick === 'function' && onLabelClick(labels[i], event);
+                
+                let { rotation } = container;
+                rotation = (rotation % PI_2);
+                
+                let target = Math.PI - angle;
+                const direct = rotation / Math.abs(rotation);
+                const targetTG = (target - rotation > 0 ? 1 : -1);
+                
+                if (Math.abs(target - rotation) > Math.PI) {
+                    if (target * rotation < 0) {
+                        target = (target % PI_2)
+                            - (PI_2 * targetTG);
+                    } else {
+                        target = (PI_2 + (target) * direct) * direct;
+                    }
+                }
+                console.log(rotation, angle, target);
                 createTweenAnimationSequence({
                     key,
                     sep: 2,
-                    form: container.rotation,
-                    to: Math.PI - angle,
+                    form: rotation,
+                    to: (target),
                     animation (detail: number) {
                         container.rotation = detail;
+                    },
+                    onFinished: () => {
+                        container.rotation = (container.rotation % PI_2);
                     },
                 });
             },
         });
         container.addChild(label.container);
+        // container.rotation = Math.PI;
         animations.push(label.animation);
     }
     return {
@@ -77,7 +98,7 @@ export interface CreateLabelOps {
     color: ColorSource,
     index: number,
     text: string,
-    onClick?: (event: FederatedPointerEvent, angle: number, index: number) => void
+    onClick?: (event: FederatedPointerEvent, angle: number, index: number, aa: number) => void
 }
 
 const curList = [];
@@ -155,7 +176,7 @@ function createLabel ({ R, r, startAngle: sa, endAngle: ea, color, index, text, 
             .moveTo(0, 0)
 
             // .moveTo(cos(startAngle, outBezierC), sin(startAngle, outBezierC))
-            // .arc(cos(startAngle, outBezierC), sin(startAngle, outBezierC), 5,0,Math.PI * 2)
+            // .arc(cos(startAngle, outBezierC), sin(startAngle, outBezierC), 5,0,PI_2)
             .endFill();
     };
     draw();
@@ -165,8 +186,9 @@ function createLabel ({ R, r, startAngle: sa, endAngle: ea, color, index, text, 
 
     circle.interactive = true;
     circle.cursor = 'pointer';
+    const aa = sa + ((ea - sa) / 2);
     circle.on('pointerdown', (event: FederatedPointerEvent) => {
-        typeof onClick === 'function' && onClick(event, startAngle + (endAngle - startAngle) / 2, index);
+        typeof onClick === 'function' && onClick(event, startAngle + (endAngle - startAngle) / 2, index, aa);
         curList.forEach(() => {
             curList.shift()();
         });

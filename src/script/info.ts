@@ -1,4 +1,4 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Container, Graphics, Text, PI_2 } from 'pixi.js';
 import { defaultFontStyle } from './fontStyle';
 import config from './config';
 import { createTweenAnimationSequence } from './createAnimation';
