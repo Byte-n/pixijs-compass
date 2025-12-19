@@ -1,4 +1,3 @@
-import { Application } from 'pixi.js';
 import { TickerCallback } from '@pixi/ticker/lib/Ticker';
 import Easing from './Easing';
 import app from './app';

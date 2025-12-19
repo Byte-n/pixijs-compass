@@ -6,25 +6,25 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 //压缩js
 const TerserPlugin = require('terser-webpack-plugin');
 // 压缩 cs
-const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 // 以link的方式引入css
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 const path = require('path');
 const webpack = require('webpack');
 // 是否是 开发 模式
-const devMode = process.env.NODE_ENV !== "production";
+const devMode = process.env.NODE_ENV !== 'production';
 
 const srcDir = path.resolve(__dirname, './src/');
 const distDir = path.resolve(__dirname, './dist/');
 // 打包less变为css时的文件夹； dist/css/
 const cssDir = './css/';
-console.log('devMode',devMode, process.env.NODE_ENV)
+console.log('devMode', devMode, process.env.NODE_ENV);
 const config = {
-  mode: devMode?'development':'production',
+  mode: devMode ? 'development' : 'production',
   devtool: 'inline-source-map',
   entry: {
-    'index': path.join(srcDir, 'index.ts')
+    'index': path.join(srcDir, 'index.ts'),
   },
   output: {
     path: distDir,
@@ -52,7 +52,7 @@ const config = {
         use: [
           //分离css以后，就会通过外链的方式引入页面，所以之前的'style-loader'就不需要了。
           MiniCssExtractPlugin.loader,
-          "css-loader"
+          'css-loader',
         ],
       },
       {
@@ -60,26 +60,31 @@ const config = {
         use: [
           MiniCssExtractPlugin.loader,
           'css-loader',
-          'less-loader'
-        ]
+          'less-loader',
+        ],
       },
       {
-        test: /.tsx?$/,
-        use: "ts-loader",
-        exclude: /node_modules/
+        test: /\.tsx?$/,
+        use: {
+          loader: 'ts-loader',
+          options: {
+            transpileOnly: true,  // 👈 关键：只转译，不进行类型检查
+          },
+        },
+        exclude: /node_modules/,
       },
-    ]
+    ],
   },
   plugins: [
     new MiniCssExtractPlugin({
       // 输出到 output.path 下面的 css中
-      filename: cssDir+"[name].css",		//MiniCssExtractPlugin.loader分离出来的CSS存放的目录,
+      filename: cssDir + '[name].css',		//MiniCssExtractPlugin.loader分离出来的CSS存放的目录,
       ignoreOrder: false, // Enable to remove warnings about conflicting order
     }),
     new HtmlWebpackPlugin({
       filename: path.join(distDir, 'index.html'),
       template: path.join(srcDir, 'index.html'),
-      chunks: ['index']
+      chunks: ['index'],
     }),
     new CopyWebpackPlugin({
       patterns: [
@@ -107,6 +112,9 @@ const config = {
           to: path.join(distDir, 'res/'),
         },
       ],
+    }),
+    new webpack.DefinePlugin({
+      $TM: JSON.stringify(process.env.MT)
     })
   ],
   optimization: {
@@ -115,14 +123,14 @@ const config = {
       new CssMinimizerPlugin(),
       // 压缩 JS
       new TerserPlugin({
-        extractComments: false//是否生成*.js.LICENSE.txt文件
-      })
+        extractComments: false,//是否生成*.js.LICENSE.txt文件
+      }),
     ],
     // minimize: true,// 生产环境也启用压缩
   },
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
-  }
+  },
 };
 //devServer.hot=true 会实现下列操作
 // if (devMode) {

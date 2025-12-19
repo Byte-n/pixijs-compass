@@ -79,8 +79,11 @@ container.y = app.screen.height / 2;
 
 const info = createInfo('点击某个标签', '点击标签查看信息\n可按住日期区域，以拖动转盘');
 
-app.stage.addChild(info.container, container, createWXQR().container);
+app.stage.addChild(info.container, container);
+
+if ($TM === 'bsf') {
+    app.stage.addChild(createWXQR().container)
+}
 
 
 
- 
